@@ -30,9 +30,9 @@ class AppColors {
   static const Color player1 = cyan;
   static const Color player2 = pink;
 
-  // Glass surfaces
-  static Color glassFill = Colors.white.withOpacity(0.07);
-  static Color glassBorder = Colors.white.withOpacity(0.16);
+    // Glass surfaces
+  static Color glassFill = Colors.white.withValues(alpha: 0.07);
+  static Color glassBorder = Colors.white.withValues(alpha: 0.16);
 
   // Gradients
   static const LinearGradient background = LinearGradient(
