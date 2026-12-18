@@ -25,8 +25,8 @@ class GlassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderColor =
-        highlight ? AppColors.cyan.withOpacity(0.8) : AppColors.glassBorder;
+       final borderColor =
+        highlight ? AppColors.cyan.withValues(alpha: 0.8) : AppColors.glassBorder;
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
