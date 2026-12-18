@@ -43,8 +43,8 @@ class GlassCard extends StatelessWidget {
                 border: Border.all(color: borderColor, width: highlight ? 1.4 : 1),
                 boxShadow: highlight
                     ? [
-                        BoxShadow(
-                          color: AppColors.cyan.withOpacity(0.25),
+                                                BoxShadow(
+                          color: AppColors.cyan.withValues(alpha: 0.25),
                           blurRadius: 14,
                         ),
                       ]
