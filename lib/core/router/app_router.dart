@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import '../../features/home/home_screen.dart';
 import '../../shared/widgets/placeholder_screen.dart';
+import '../../features/play/play_screen.dart';
 
 /// All route paths in one place so we never hard-code strings elsewhere.
 class AppRoutes {
@@ -25,8 +26,10 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) => const HomeScreen(),
     ),
     GoRoute(
+          
       path: AppRoutes.play,
-      builder: (context, state) => const PlaceholderScreen(title: 'Play'),
+      builder: (context, state) => const PlayScreen(),
+    
     ),
     GoRoute(
       path: AppRoutes.multiplayer,
