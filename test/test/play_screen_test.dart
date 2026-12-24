@@ -6,6 +6,8 @@ import 'package:quad_battle/core/router/app_router.dart';
 import 'package:quad_battle/features/game/ai/ai_player.dart';
 import 'package:quad_battle/features/game/controller/game_config.dart';
 import 'package:quad_battle/features/game/controller/game_controller.dart';
+import 'package:quad_battle/features/game/widgets/game_board.dart';
+
 
 Future<void> openPlay(WidgetTester tester) async {
   tester.view.physicalSize = const Size(800, 1600);
@@ -86,7 +88,7 @@ void main() {
     expect(config.difficulty, AiDifficulty.hard);
     expect(config.playerNames, ['You', 'Computer']);
 
-    expect(find.text('Game'), findsOneWidget); // placeholder for now
+        expect(find.byType(GameBoard), findsOneWidget); // placeholder for now
   });
 
   testWidgets('Online Multiplayer opens its placeholder', (tester) async {
