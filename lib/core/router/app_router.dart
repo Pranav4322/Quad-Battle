@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/home/home_screen.dart';
 import '../../shared/widgets/placeholder_screen.dart';
 import '../../features/play/play_screen.dart';
+import '../../features/game/game_screen.dart';
 
 /// All route paths in one place so we never hard-code strings elsewhere.
 class AppRoutes {
@@ -59,9 +60,9 @@ final GoRouter appRouter = GoRouter(
       path: AppRoutes.settings,
       builder: (context, state) => const PlaceholderScreen(title: 'Settings'),
     ),
-    GoRoute(
+       GoRoute(
       path: AppRoutes.game,
-      builder: (context, state) => const PlaceholderScreen(title: 'Game'),
+      builder: (context, state) => const GameScreen(),
     ),
   ],
 );
