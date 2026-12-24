@@ -154,6 +154,24 @@ void main() {
       final end = c.read(gameControllerProvider).game;
       expect(end.isGameOver, isTrue);
       expect(end.scores.reduce((a, b) => a + b), 16);
+   
+     group('line owners', () {
+    test('lines remember who drew them and undo removes them', () {
+      final c = makeContainer(const GameConfig(boardSize: 4));
+      final n = c.read(gameControllerProvider.notifier);
+      n.playLine(const Line.horizontal(0, 0)); // P0
+      n.playLine(const Line.vertical(0, 0)); // P1
+
+      var s = c.read(gameControllerProvider);
+      expect(s.lineOwners[const Line.horizontal(0, 0)], 0);
+      expect(s.lineOwners[const Line.vertical(0, 0)], 1);
+
+      n.undo();
+      s = c.read(gameControllerProvider);
+      expect(s.lineOwners.containsKey(const Line.vertical(0, 0)), isFalse);
+      expect(s.lineOwners[const Line.horizontal(0, 0)], 0);
     });
+  });
+   });
   });
 }
