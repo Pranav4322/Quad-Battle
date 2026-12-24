@@ -10,6 +10,7 @@ class GameSession {
     this.aiThinking = false,
     this.lastLine,
     this.lastCaptured = const [],
+    this.lineOwners = const {},
   });
 
   factory GameSession.fresh(GameConfig config) {
@@ -34,6 +35,9 @@ class GameSession {
   /// Boxes captured by the most recent move.
   final List<BoxPos> lastCaptured;
 
+  /// Which player drew each line (used to color the lines).
+  final Map<Line, int> lineOwners;
+
   bool get canUndo => history.isNotEmpty && !aiThinking;
 
   bool get isHumanTurn =>
@@ -46,5 +50,6 @@ class GameSession {
         aiThinking: value,
         lastLine: lastLine,
         lastCaptured: lastCaptured,
+        lineOwners: lineOwners,
       );
 }
