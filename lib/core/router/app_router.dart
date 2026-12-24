@@ -16,6 +16,7 @@ class AppRoutes {
   static const String themes = '/themes';
   static const String profile = '/profile';
   static const String settings = '/settings';
+  static const String leaderboard = '/leaderboard';
   static const String game = '/game';
 }
 
@@ -63,6 +64,12 @@ final GoRouter appRouter = GoRouter(
        GoRoute(
       path: AppRoutes.game,
       builder: (context, state) => const GameScreen(),
+   
+    ),
+        GoRoute(
+      path: AppRoutes.leaderboard,
+      builder: (context, state) =>
+          const PlaceholderScreen(title: 'Leaderboard'),
     ),
   ],
 );
