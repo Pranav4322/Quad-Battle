@@ -64,7 +64,15 @@ class GameController extends AutoDisposeNotifier<GameSession> {
     }
 
     _generation++;
-    state = GameSession(config: s.config, game: restored, history: history);
+        final owners = Map<Line, int>.of(s.lineOwners)
+      ..removeWhere((line, _) => !restored.isDrawn(line));
+
+    state = GameSession(
+      config: s.config,
+      game: restored,
+      history: history,
+      lineOwners: owners,
+    );
   }
 
   /// Starts a new game with the same settings.
@@ -79,12 +87,13 @@ class GameController extends AutoDisposeNotifier<GameSession> {
   void _apply(Line line) {
     final s = state;
     final result = s.game.play(line);
-    state = GameSession(
+       state = GameSession(
       config: s.config,
       game: result.state,
       history: [...s.history, s.game],
       lastLine: line,
       lastCaptured: result.captured,
+      lineOwners: {...s.lineOwners, line: s.game.currentPlayer},
     );
   }
 
