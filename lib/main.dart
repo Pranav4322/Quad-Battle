@@ -1,29 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'app.dart';
+import 'features/settings/controller/settings_controller.dart';
+import 'features/settings/data/settings_repository.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const ProviderScope(child: QuadBattleApp()));
 
-}
+  // Load saved settings before the first frame so the UI never flashes
+  // the wrong graphics or vibration state.
+  final settingsRepository = await PrefsSettingsRepository.create();
 
-class QuadBattleApp extends StatelessWidget {
-  const QuadBattleApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Quad Battle',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-        useMaterial3: true,
-      ),
-      home: const Scaffold(
-        body: Center(
-          child: Text('Quad Battle'),
-        ),
-      ),
-    );
-  }
+  runApp(
+    ProviderScope(
+      overrides: [
+        settingsRepositoryProvider.overrideWithValue(settingsRepository),
+      ],
+      child: const QuadBattleApp(),
+    ),
+  );
 }
