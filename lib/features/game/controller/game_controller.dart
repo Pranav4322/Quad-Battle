@@ -4,6 +4,7 @@ import '../ai/ai_player.dart';
 import '../engine/game_state.dart';
 import 'game_config.dart';
 import 'game_session.dart';
+import '../../../services/haptics_service.dart';
 
 /// Set this before opening the game screen.
 final gameConfigProvider = StateProvider<GameConfig>((ref) {
@@ -88,6 +89,17 @@ class GameController extends AutoDisposeNotifier<GameSession> {
     final s = state;
     final result = s.game.play(line);
        state = GameSession(
+            // Haptic feedback only for human moves, not the AI's.
+    if (s.config.isHuman(s.game.currentPlayer)) {
+      final haptics = ref.read(hapticsProvider);
+      if (result.state.isGameOver) {
+        haptics.victory();
+      } else if (result.captured.isNotEmpty) {
+        haptics.boxCaptured();
+      } else {
+        haptics.lineDrawn();
+      }
+    }
       config: s.config,
       game: result.state,
       history: [...s.history, s.game],
